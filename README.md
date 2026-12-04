@@ -10,6 +10,8 @@
 * Regras de negócio automatizadas para **precificação, descontos e projeção de receita**.
 * Projeção de faturamento anual baseada na data de início das assinaturas.
 
+[![Repository quality checks](https://github.com/odevfigueiredo/dashboard-financeiro-xbox-game-pass/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/odevfigueiredo/dashboard-financeiro-xbox-game-pass/actions/workflows/quality.yml)
+
 ---
 
 ## 👁️ Visão Geral
