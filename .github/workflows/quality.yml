@@ -1,0 +1,32 @@
+name: Repository quality checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate XLSX container and XML structure (not formula correctness)
+        run: |
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from xml.etree import ElementTree as ET
+          with ZipFile('dashboard_xbox_gamepass.xlsx') as z:
+              assert z.testzip() is None
+              names = set(z.namelist())
+              assert {'[Content_Types].xml','xl/workbook.xml'} <= names
+              sheets = [n for n in names if n.startswith('xl/worksheets/sheet') and n.endswith('.xml')]
+              assert sheets, 'No worksheets'
+              for n in names:
+                  if n.endswith(('.xml','.rels')): ET.fromstring(z.read(n))
+              print(f'Valid XLSX container; {len(sheets)} worksheet(s)')
+          PY
