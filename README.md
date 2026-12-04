@@ -138,3 +138,7 @@ _Este projeto demonstra:_
 _Ideal para vagas em **Análise de Dados, BI, Finanças e Planejamento**._
 
 ---
+
+## Premissas e validação
+
+Os preços, descontos e projeções descritos são parâmetros do cenário simulado de 2025, não preços oficiais atuais. Conferir se a base contém somente dados sintéticos antes de compartilhar. A inspeção das fórmulas e das abas do arquivo XLSX permanece necessária: testar início antes/depois do período, renovação, valores ausentes e totais. Não foram alteradas as fórmulas nem a planilha nesta revisão.
